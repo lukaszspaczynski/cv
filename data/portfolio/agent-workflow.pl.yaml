@@ -1,0 +1,66 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Workflow z wieloma agentami AI
+tagline: >-
+  Jak dostarczam oprogramowanie z zespołem agentów AI: jeden zbiór zasad dla wszystkich projektów,
+  review przed każdym pushem i budżet tokenów traktowany jak ograniczenie inżynierskie.
+
+facts:
+  - label: Rola
+    value: Autor rozwiązania, tech lead dla agentów
+  - label: Okres
+    value: 2026 – obecnie, codzienna praca
+  - label: Zastosowanie
+    value: "Repo RN w Preglife, 9 własnych projektów"
+  - label: Zespół
+    value: "Ja, do 3 implementerów i reviewerzy"
+
+context: >-
+  Agenci AI piszą szybko, ale bez reguł się rozjeżdżają: każdy projekt obrasta własnymi zasadami,
+  długie sesje spalają tokeny, a kod bez review trafia na main. W tym procesie pełnię rolę tech leada:
+  decyduję, testuję i zatwierdzam; agenci implementują i robią review według spisanych zasad, a każdy
+  projekt dziedziczy ten sam proces z jednego miejsca.
+
+flow:
+  title: Cykl dostarczania każdej zmiany
+  steps:
+    - name: Plan
+      text: "/plan dzieli pracę na zadania do ~600 zmienionych linii (~300 przy wysokim ryzyku)"
+    - name: Implementacja
+      text: "Agent implementer pracuje we własnym git worktree i commituje lokalnie"
+    - name: Review + gate
+      text: "Reviewerzy dobrani do ryzyka, równolegle wąski gate: sekrety, typy, testy zmian"
+    - name: Poprawki
+      text: "Nowy implementer na każdą rundę; po pięciu rundach zadanie wraca do mnie"
+    - name: Wydanie
+      text: "Jeden skrypt robi rebase, push, PR z komentarzem i squash merge"
+
+blocks:
+  - title: Wspólny rdzeń
+    bullets:
+      - "Jedno repozytorium zawiera globalne zasady, 8 uniwersalnych agentów, 24 skille, hooki i ustawienia dla dwóch kont Claude (prywatnego i firmowego)."
+      - "Projekt dodaje tylko odnośniki: krótki CLAUDE.md, WORKFLOW.md z kontraktem dla agentów (gate, obszary ryzyka, checklista review) i numerowane decyzje produktowe."
+      - "Trzy poziomy uprawnień: decyduje sam, decyduje i informuje, najpierw pyta (pieniądze, konta, publikacja)."
+      - "W repo Preglife mają pierwszeństwo zasady zespołu; moja warstwa zostaje lokalnie, bez śladu w gicie."
+  - title: Role i review według ryzyka
+    bullets:
+      - "Główna sesja koordynuje; implementerzy i reviewerzy to osobni agenci, którzy raportują jednym wierszem (READY, APPROVE, REQUEST_CHANGES)."
+      - "Dokumentację sprawdza Sonnet, zwykłe PR – Opus, PR wysokiego ryzyka – dwie rundy na dwóch modelach. Reviewer nigdy nie zmienia kodu."
+      - "Review odbywa się przed pushem, więc odrzucona runda nie zużywa CI ani nie zaśmieca PR."
+      - "Do trzech agentów w worktree naraz; Termic prowadzi równoległe sesje w wielu projektach, na wielu kontach i na PC z Windowsem."
+  - title: Oszczędzanie tokenów
+    bullets:
+      - "Modele dobrane do roli: tanie do wyszukiwania i zrzutów ekranu, najmocniejszy tylko do review wysokiego ryzyka; zadania mieszczące się w 200 tys. tokenów kontekstu."
+      - "Orkiestrator czyta werdykty, nie diffy; hook skraca wyjście poleceń (RTK), duże wyniki są kompresowane (Headroom)."
+      - "Najpierw wyszukiwanie, potem tylko potrzebne linie; nieużywane skille poza kontekstem; pomiar tokenów według typu agenta."
+  - title: MCP, skille i hooki
+    bullets:
+      - "MCP: Serena (nawigacja po kodzie przez LSP), Context7 (aktualna dokumentacja bibliotek), Figma, Jira i Confluence, automatyzacja Chrome."
+      - "Skille: ścieżka produktowa (idea → koncepcja → plan), zakładanie i audyt projektu, push/pull, analiza crash logów, teksty do App Store."
+      - "Hooki kierują worktree i buildy na zewnętrzny SSD; watchdog zatrzymuje zawieszone procesy xcodebuild i testów."
+
+outcomes:
+  - "Nic nie trafia na GitHub bez zatwierdzonego review i zielonego gate'u; push trwa minuty, bo gate sprawdza tylko zmienione obszary."
+  - "Nowy projekt dostaje cały proces jednym skillem i skryptem bootstrap; tryb audytu usuwa rozjazdy w starszych."
+  - "Swój czas poświęcam na decyzje, testy i akceptację; implementację i pierwsze review przejmują agenci."
+
+stack: ["Claude Code", "subagenci i skille", "MCP", "Serena", "Context7", "Jira / Confluence", "Termic", "git worktrees", "RTK"]

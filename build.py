@@ -17,7 +17,6 @@ from jinja2 import Environment, FileSystemLoader, StrictUndefined
 from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 from markupsafe import Markup, escape
-from markupsafe import Markup, escape
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -26,6 +25,7 @@ BUILD = ROOT / "build"
 OUT = ROOT / "out"
 
 NAME_SLUG = "Lukasz-Spaczynski-CV"
+CV_PAGES = 2  # the CV itself; every portfolio project adds exactly one page
 
 
 NBSP = "\u00a0"
@@ -57,6 +57,10 @@ def typeset_tree(node, lang: str):
 
 def render_html(lang: str) -> Path:
     raw = yaml.safe_load((DATA / f"{lang}.yaml").read_text(encoding="utf-8"))
+    raw["portfolio"] = [
+        yaml.safe_load((DATA / "portfolio" / f"{slug}.{lang}.yaml").read_text(encoding="utf-8"))
+        for slug in raw.get("portfolio") or []
+    ]
     data = typeset_tree(raw, lang)
     env = Environment(
         loader=FileSystemLoader(TEMPLATE),
@@ -127,13 +131,20 @@ def set_metadata(pdf_path: Path, data: dict) -> None:
 def main(argv: list[str]) -> int:
     langs = [a for a in argv if not a.startswith("-")] or ["en", "pl"]
     OUT.mkdir(exist_ok=True)
+    failed = False
     for lang in langs:
         html_path, data = render_html(lang)
         pdf_path = OUT / f"{NAME_SLUG}-{data['file_suffix']}.pdf"
         html_to_pdf(html_path, pdf_path, data["person"]["name"] + " \u2013 CV")
         set_metadata(pdf_path, data)
-        print(f"[{lang}] {pdf_path.relative_to(ROOT)}")
-    return 0
+        pages = len(PdfReader(str(pdf_path)).pages)
+        expected = CV_PAGES + len(data["portfolio"])
+        print(f"[{lang}] {pdf_path.relative_to(ROOT)} ({pages} pages)")
+        if pages != expected:
+            print(f"[{lang}] ERROR: expected {expected} pages (CV {CV_PAGES} + portfolio "
+                  f"{len(data['portfolio'])}), got {pages}: shorten the content that overflows")
+            failed = True
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

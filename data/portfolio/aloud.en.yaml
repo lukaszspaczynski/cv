@@ -1,0 +1,59 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Aloud
+tagline: >-
+  A native iOS app for practising English pronunciation by reading texts aloud, with all speech processing
+  done on the device.
+
+facts:
+  - label: Role
+    value: Product owner and architect; built with AI agents
+  - label: Period
+    value: Nov – Dec 2026, in development (TestFlight planned)
+  - label: Platform
+    value: iOS 27, Swift 6, SwiftUI; fully offline
+  - label: Scale
+    value: ~41k lines of Swift (half of it tests), ~1,100 tests, 133 PRs
+
+context: >-
+  Learners of English rarely get feedback on how they actually sound. Aloud reads a text aloud, listens while
+  the user reads it back and shows which words and sounds need work, with a list of words to practise.
+  Recordings, transcripts and texts never leave the phone: no account, no server costs, no privacy concerns.
+
+flow:
+  title: From text to feedback
+  steps:
+    - name: Text
+      text: "Normalised and split into words, each with its position in the text"
+    - name: Listen
+      text: "Built-in speech synthesis reads the text and highlights each word"
+    - name: Record
+      text: "The microphone records at 16 kHz while the user reads"
+    - name: Recognise
+      text: "On-device speech recognition; heard words are aligned to the text"
+    - name: Score
+      text: "Word-level signals plus per-sound scores from a custom Core ML model"
+
+blocks:
+  - title: Modular architecture
+    bullets:
+      - "A local Swift package with one target per module: pure logic (text, alignment, scoring), one adapter per Apple framework, feature modules."
+      - "A thin app target with a composition root; contracts let the scoring engine be swapped without touching the screens."
+  - title: Speech on the device
+    bullets:
+      - "Apple SpeechAnalyzer for recognition, AVFoundation for recording and speech synthesis."
+      - "An 825 MB Core ML model shipped as a binary SwiftPM target; one model in memory at a time, a time budget and a silent fallback to word-level scores."
+  - title: In-house language packages
+    bullets:
+      - "Expected pronunciations and IPA come from Phonetics, per-sound scoring from Pronunciation (next pages)."
+      - "Each package is versioned and pinned to an exact release tag."
+  - title: Quality and process
+    bullets:
+      - "Swift 6 strict concurrency; Swift Testing and an XCUITest smoke suite; a gate runs SwiftLint, the build and tests before every push."
+      - "31 recorded product decisions; 7 research spikes before any app code."
+
+outcomes:
+  - "A working read-aloud flow built on iOS speech services; integration of the in-house pronunciation model is under way."
+  - "133 merged PRs and ~1,100 automated tests in the first eight days, built with the agent workflow from page 01."
+  - "Privacy by design: nothing the user says or reads leaves the device."
+
+stack: ["Swift 6", "SwiftUI", "SwiftPM", "Speech", "AVFoundation", "Core ML", "Swift Testing", "XCUITest", "SwiftLint"]

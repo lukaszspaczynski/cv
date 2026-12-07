@@ -1,0 +1,65 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Maestro QA UI
+tagline: >-
+  Lokalne narzędzie webowe, w którym każdy w zespole Preglife jednym kliknięciem uruchamia testy E2E w Maestro
+  i dostaje wiarygodny wynik: co przeszło, dlaczego coś padło i czy zadziałała analityka.
+
+facts:
+  - label: Rola
+    value: Autor i właściciel, od koncepcji po wydania
+  - label: Okres
+    value: Od października 2026
+  - label: Użytkownicy
+    value: Programiści, QA i analitycy w Preglife
+  - label: Skala
+    value: ~26 tys. linii JS, 1711 testów, zero zależności
+
+context: >-
+  Nasza aplikacja React Native ma flow Maestro dla kluczowych ścieżek, ale ich uruchomienie wymagało
+  wiersza poleceń, właściwego symulatora i backendu oraz czytania surowych logów. Przy błędzie brakowało
+  zrzutu ekranu, nagrania i informacji o analityce. Narzędzie powstało jako skrypt w repo aplikacji i wyrosło
+  na samodzielny produkt z własnym repo, wydaniami i instrukcją obsługi.
+
+flow:
+  title: Jedno uruchomienie od początku do końca
+  steps:
+    - name: Wybór
+      text: "Flow lub zapisany plan testów, filtrowane według tagu, zestawu lub frazy"
+    - name: Cel
+      text: "Jeden lub kilka emulatorów Androida lub symulatorów iOS oraz backend"
+    - name: Uruchomienie
+      text: "Runner projektu buduje lub instaluje aplikację i uruchamia flow; log na żywo"
+    - name: Wgląd
+      text: "Kroki, zrzuty ekranu, wideo i log urządzenia, zapisane dla każdego uruchomienia"
+    - name: Ocena
+      text: "Zdarzenia analityczne przypięte do kroków i porównane z oczekiwaniami"
+
+blocks:
+  - title: Uniwersalne z założenia
+    bullets:
+      - "Narzędzie nic nie wie o aplikacji: identyfikatory, ścieżki, backendy i wskazówki budowania pochodzą z configu projektu."
+      - "Urządzeniami sterują tylko runnery projektu, przez wersjonowany kontrakt; kod specyficzny dla aplikacji trafia do wersjonowanych pluginów."
+      - "Instalowane osobno, nie jako zależność aplikacji: każda gałąź deklaruje zgodne wersje narzędzia, a aktualizacja wymaga kliknięcia."
+  - title: Uruchamianie i wyniki
+    bullets:
+      - "Równoległe uruchomienia na kilku urządzeniach; strona Devices tworzy, uruchamia, zatrzymuje i usuwa emulatory oraz symulatory."
+      - "Plany testów: uporządkowane łańcuchy flow przed merge'em lub wydaniem, wznawiane od miejsca błędu lub z powtórką samych nieudanych."
+      - "„Porównaj z ostatnim udanym” stawia zrzuty ekranu obok siebie; uruchomienia można filtrować, powtarzać i usuwać zbiorczo."
+  - title: Weryfikacja analityki
+    bullets:
+      - "Porty i adaptery: plugin projektu zamienia linie logu urządzenia na zdarzenia, rdzeń przypina je do kroków i zrzutów ekranu."
+      - "Oczekiwania dla flow mają trzy wyniki (zaliczone, niezaliczone, nieznane), więc milczące SDK nie oblewa flow przez pomyłkę; wyniki trafiają też do raportu JUnit."
+      - "Dopasowywanie wzorców ma limit czasu, więc błędne oczekiwanie nie zawiesi narzędzia."
+  - title: Bezpieczeństwo
+    bullets:
+      - "Serwer tylko na 127.0.0.1; odrzuca inne hosty i zapisy wysłane z innych stron."
+      - "Chronione backendy pilnowane podwójnie, przez serwer i przez runner: flow tylko dla stagingu nigdy nie trafi na produkcję."
+      - "Dane z uruchomień (zrzuty, logi z prawdziwych sesji) nigdy nie trafiają do repo; tokeny i dane osobowe nie trafiają do logów."
+
+outcomes:
+  - "Każdy w zespole uruchamia testy E2E na wybranym urządzeniu i backendzie, bez znajomości Maestro i runnerów."
+  - "Raport błędu zawiera kroki, zrzuty, wideo, log urządzenia i ocenę analityki; można go od razu zgłosić."
+  - "Druga aplikacja już z niego korzysta przez własny config i runnery; wbudowana instrukcja, aktualizowana przez agenta, opisuje każdy ekran."
+  - "Zbudowane w sześć tygodni w workflow z agentami ze strony 01; 157 commitów, własny projekt w Jirze."
+
+stack: ["Node.js", "JavaScript", "Maestro", "Jest", "symulatory iOS", "emulatory Androida", "JUnit", "GitHub Actions", "Jira"]

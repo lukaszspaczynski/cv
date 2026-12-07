@@ -1,0 +1,61 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Natywna aplikacja Preglife na iOS
+tagline: >-
+  Natywna aplikacja Preglife sprzed przejścia na React Native: Swift i SwiftUI, ponad 70 lokalnych
+  pakietów i dwie aplikacje z jednego repozytorium.
+
+facts:
+  - label: Rola
+    value: Senior iOS Developer w zespole 2–4 osób
+  - label: Okres
+    value: Od maja 2022, utrzymanie od paź. 2026
+  - label: Aplikacje
+    value: Międzynarodowa i norweska oraz rozszerzenia
+  - label: Mój udział
+    value: 512 commitów, 26 z 73 pakietów
+
+context: >-
+  Przez lata nad aplikacją Preglife na iOS pracowało wielu programistów. Żeby wydawać 2–6 razy w miesiącu
+  bez spowalniania zespołu, podzieliliśmy kod na małe pakiety Swift z wyraźnymi granicami: sieć,
+  modele domenowe, serwisy i osobny pakiet na każdą funkcję, każdy z własnymi testami.
+
+flow:
+  title: Budowa funkcji
+  steps:
+    - name: Szkielet
+      text: "Skrypt Sourcery generuje nowy pakiet funkcji z szablonu"
+    - name: Domena
+      text: "Wspólne modele użytkownika, ciąży i dziecka, używane przez każdą funkcję"
+    - name: Dane
+      text: "Serwisy sieci i GraphQL, feed i treści z CMS"
+    - name: UI
+      text: "Ekrany SwiftUI ze wspólnej biblioteki komponentów"
+    - name: Wydanie
+      text: "Lane'y fastlane do TestFlight i sklepu dla obu aplikacji"
+
+blocks:
+  - title: Architektura
+    bullets:
+      - "Utworzyłem 26 z 73 pakietów, m.in. warstwę sieci, modele domenowe i serwis GraphQL."
+      - "Napisałem skrypt Sourcery tworzący pakiety funkcji, więc każda nowa funkcja ma tę samą strukturę."
+      - "Serwisy wspólne dla wszystkich funkcji: Braze, feed, profil, opcje startu."
+  - title: Funkcje
+    bullets:
+      - "Onboarding, ustawienia, wyszukiwanie, statystyki, ankieta dnia, narzędzia, wiadomości i dźwięki do snu."
+      - "Oferty partnerów, ścieżki ubezpieczeń i sekcja mindfulness."
+      - "Widgety na ekranie głównym i deep linki: obszary, nad którymi pracowałem najwięcej."
+  - title: Biblioteka komponentów
+    bullets:
+      - "Główny autor wspólnej biblioteki komponentów SwiftUI: 207 z jej 370 commitów."
+      - "Komponenty sprawdzane testami snapshotowymi i pokazane w katalogu Playbook."
+  - title: Jakość i wydania
+    bullets:
+      - "Testy jednostkowe w prawie każdym pakiecie; SwiftLint, SwiftFormat i Periphery (martwy kod)."
+      - "GitHub Actions do testów, lintu i buildów beta; fastlane z podpisywaniem przez match dla obu aplikacji."
+
+outcomes:
+  - "Cztery lata regularnych wydań, 2–6 w miesiącu, dla dwóch aplikacji z jednej bazy kodu."
+  - "Modułowa budowa pozwoliła małemu zespołowi pracować równolegle bez wchodzenia sobie w drogę."
+  - "Znajomość natywnej aplikacji pomogła potem w przejściu na React Native (strona 03)."
+
+stack: ["Swift", "SwiftUI", "pakiety Swift", "GraphQL", "Sourcery", "WidgetKit", "XCTest", "fastlane", "GitHub Actions"]

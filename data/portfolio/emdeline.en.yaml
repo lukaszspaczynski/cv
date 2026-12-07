@@ -1,0 +1,65 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Emdeline
+tagline: >-
+  A Markdown reader for macOS that renders documents like a good book: themes, diagrams, maths and a
+  two-column book mode, fully offline, with no account and no data collected.
+
+facts:
+  - label: Role
+    value: Founder and product owner; built with AI agents
+  - label: Period
+    value: Nov – Dec 2026, version 1.0
+  - label: Distribution
+    value: Mac App Store, $2.99 one-off, 9 languages
+  - label: Scale
+    value: 394 PRs, ~2,500 tests, 58 product decisions
+
+context: >-
+  Markdown is everywhere, from READMEs to notes and AI-written documents, but on the Mac it is either
+  shown as raw text or opened in an editor. Emdeline is deliberately a reader only: it opens a file or a
+  folder and makes it pleasant to read, with nothing to set up and nothing sent anywhere.
+
+flow:
+  title: Rendering pipeline
+  steps:
+    - name: File
+      text: "A file or folder opened through security-scoped bookmarks, sandboxed"
+    - name: Parse
+      text: "cmark-gfm in Swift, chosen after a speed test on a 1 MB file"
+    - name: Render
+      text: "HTML in WebKit with bundled highlight.js, KaTeX and Mermaid"
+    - name: Theme
+      text: "Reading themes, fonts and an optional paginated book mode"
+    - name: Watch
+      text: "Live reload when the file changes on disk"
+
+blocks:
+  - title: Reader features
+    bullets:
+      - "Outline, find, links between files, folder browsing and Open in Editor."
+      - "Book mode splits a document into real turnable pages with smart page breaks."
+      - "A Quick Look extension and Finder thumbnails share the app's WebKit rendering module."
+  - title: Privacy and the App Store
+    bullets:
+      - "Sandboxed and built for the Mac App Store from the first commit; every dependency on a licence allowlist."
+      - "All assets bundled, nothing loaded from the internet; a test suite fails if any code reaches the network."
+      - "Paid once, no in-app purchases or subscriptions: no StoreKit code at all."
+  - title: Architecture and quality
+    bullets:
+      - "Swift 6 and SwiftUI in six local packages: Markdown, rendering, web view, file access, theming, session."
+      - "Eight architecture decision records; unit, UI, accessibility, performance and fuzz tests."
+      - "Release script with fastlane to TestFlight and App Store Connect; the store listing kept in the repo."
+  - title: Localisation and launch
+    bullets:
+      - "Nine languages, translated by an in-house AI tool with tone, glossary and length limits supplied per string."
+      - "Landing page at emdeline.app, plus tools that capture store screenshots and video."
+
+outcomes:
+  - "From first commit to a tagged 1.0 in nine days: 374 commits and 394 pull requests, each reviewed before merge."
+  - "A native macOS product with offline rendering, an App Store release pipeline and nine languages, run by one person with agents."
+
+stack: ["Swift 6", "SwiftUI", "WebKit", "cmark-gfm", "KaTeX / Mermaid", "Quick Look", "fastlane", "XCTest", "String Catalogs"]
+
+links:
+  - label: emdeline.app
+    url: https://emdeline.app

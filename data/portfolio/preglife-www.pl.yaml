@@ -1,0 +1,60 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Strona internetowa Preglife
+tagline: >-
+  Nowa strona Preglife budowana od zera: React renderowany na serwerze, design system zasilany wprost z Figmy
+  i repozytorium od pierwszego dnia przygotowane do pracy z agentami AI.
+
+facts:
+  - label: Rola
+    value: Współautor z drugim programistą; design system i strony
+  - label: Okres
+    value: Listopad 2026
+  - label: Zakres
+    value: Sześć podstron, design system, chmura
+  - label: Skala
+    value: ~5,8 tys. linii TypeScriptu, 43 pliki testów
+
+context: >-
+  Obecna strona przestała pasować do produktu i marki. Zamiast ją przerabiać, zbudowaliśmy nową z dwoma celami:
+  strony czytelne dla wyszukiwarek bez uruchamiania JavaScriptu oraz wygląd zgodny z plikami w Figmie bez
+  ręcznego przepisywania, żeby projekt i kod przestały się rozjeżdżać.
+
+flow:
+  title: Od Figmy do produkcji
+  steps:
+    - name: Figma
+      text: "Projektanci definiują kolory, typografię i odstępy jako zmienne"
+    - name: Eksport
+      text: "Własny plugin do Figmy eksportuje je jako design tokeny"
+    - name: Tailwind
+      text: "Tokeny stają się motywem Tailwind 4; żadnych ręcznie wpisanych wartości"
+    - name: Komponenty
+      text: "Rejestr komponentów ze sprawdzaniem zgodności z projektem"
+    - name: Strony
+      text: "Ścieżki renderowane na serwerze, wdrażane jako kontener na Cloud Run"
+
+blocks:
+  - title: Design system
+    bullets:
+      - "Napisałem plugin do eksportu tokenów z Figmy i oparłem Tailwind CSS 4 na wyeksportowanych tokenach."
+      - "Rejestr komponentów z kontrolą wyłapującą komponenty odbiegające od projektu."
+      - "Komponenty bazowe, nagłówek i stopka wspólne dla wszystkich stron."
+  - title: Strony
+    bullets:
+      - "Zbudowałem strony Start, Ubezpieczenia i Barometr ciążowy."
+      - "Testy w Vitest, React Testing Library i MSW; dostępność sprawdzana przez axe-core w testach."
+  - title: Repozytorium gotowe dla agentów
+    bullets:
+      - "Skonfigurowałem warstwę Claude Code: reguły ładowane tylko dla przypisanych ścieżek, agentów implementera, projektanta i reviewerów oraz skille idea → koncepcja → plan."
+      - "Każde zadanie z Jiry to gałąź i PR; niezależny agent reviewer komentuje każdy PR, PR wysokiego ryzyka mają dwie rundy review, a main wymaga akceptacji człowieka."
+  - title: Platforma (z drugim programistą)
+    bullets:
+      - "React Router 8 w trybie frameworka z renderowaniem na serwerze, wybrany w spisanym dokumencie decyzji ze względu na SEO."
+      - "Obraz Dockera na Cloud Run, staging i produkcja w Terraformie, nagłówki bezpieczeństwa w każdej odpowiedzi, CI z lintem, buildem i testami."
+
+outcomes:
+  - "Od pustego repozytorium do działającej strony z sześcioma podstronami w pierwszym tygodniu."
+  - "Zmiany w Figmie trafiają do kodu przez eksportowane tokeny zamiast ręcznego przepisywania."
+  - "Zespół i jego agenci dzielą jeden spisany zbiór zasad, więc nowy kod trzyma się tych samych wzorców."
+
+stack: ["React 19", "TypeScript", "React Router 8", "Tailwind CSS 4", "plugin Figma", "Vitest", "axe-core", "Cloud Run", "Terraform"]

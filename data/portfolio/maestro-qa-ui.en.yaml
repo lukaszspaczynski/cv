@@ -1,0 +1,65 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Maestro QA UI
+tagline: >-
+  A local web tool that lets anyone in Preglife's tech team run the app's Maestro E2E flows with one click
+  and get a result they can trust: what passed, why something failed and whether analytics events fired.
+
+facts:
+  - label: Role
+    value: Author and owner, from concept to releases
+  - label: Period
+    value: Oct 2026 – present
+  - label: Users
+    value: Developers, QA and analytics at Preglife
+  - label: Scale
+    value: ~26k lines of JavaScript, 1,711 tests, no runtime dependencies
+
+context: >-
+  Our React Native app has Maestro flows for its key journeys, but running them meant using the command line,
+  picking the right simulator and backend, and reading raw logs. A failure came with no screenshot, no recording
+  and nothing on analytics. Started inside the app repository as a script, the tool grew into a standalone,
+  app-agnostic product with its own repository, releases and user manual.
+
+flow:
+  title: One run, end to end
+  steps:
+    - name: Pick
+      text: "Flows or a saved test plan, filtered by tag, suite or search"
+    - name: Target
+      text: "One or more Android emulators or iOS simulators and a backend"
+    - name: Run
+      text: "The project's runner builds or installs the app and runs flows; the log streams live"
+    - name: Inspect
+      text: "Steps, screenshots, video and device log, kept on disk per run"
+    - name: Judge
+      text: "Analytics events matched to steps and checked against expectations"
+
+blocks:
+  - title: Generic by design
+    bullets:
+      - "The tool knows nothing about the app: IDs, paths, backends and build hints come from the project's config file."
+      - "Devices are driven only through the project's runners, behind a versioned runner contract; app-specific code lives in versioned plugins (services, analytics sources)."
+      - "Installed on its own, not as an app dependency: each branch declares the tool versions it works with, and the tool updates only when the user clicks."
+  - title: Running and reading results
+    bullets:
+      - "Parallel runs on several devices; a Devices page creates, starts, stops and deletes emulators and simulators."
+      - "Test plans: ordered chains of flows, run before a merge or release, resumed from the point of failure or rerun for failed flows only."
+      - "\"Compare with the last pass\" puts screenshots side by side; runs can be filtered, rerun and cleaned up in bulk."
+  - title: Analytics verification
+    bullets:
+      - "Ports and adapters: the project's plugin turns device log lines into events; the core places them on flow steps and screenshots."
+      - "Per-flow expectations are rated pass, fail or unknown, so a silent SDK never fails a flow by mistake; results also go to a JUnit report."
+      - "Pattern matching has a time budget, so a bad expectation cannot hang the tool."
+  - title: Safety
+    bullets:
+      - "Bound to 127.0.0.1; rejects other hosts and writes coming from other web pages."
+      - "Backend protection is enforced twice, by the server and by the runner: a staging-only flow never runs on production."
+      - "Run data (screenshots, logs from real sessions) is never committed; tokens and personal data are never logged."
+
+outcomes:
+  - "Anyone in the tech team runs E2E flows on the device and backend they choose, without needing to know Maestro or the runners."
+  - "A failure comes with steps, screenshots, video, device log and an analytics verdict, ready for a bug report."
+  - "A second app already uses it through its own config and runners; a built-in manual, kept current by an agent, documents every screen."
+  - "Built in six weeks with the multi-agent workflow from page 01; 157 commits, tracked in its own Jira project."
+
+stack: ["Node.js", "JavaScript", "Maestro", "Jest", "iOS simulators", "Android emulators", "JUnit", "GitHub Actions", "Jira"]

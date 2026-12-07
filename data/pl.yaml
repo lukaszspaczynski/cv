@@ -3,6 +3,10 @@ locale: pl
 file_suffix: PL
 
 labels:
+  portfolio: Portfolio
+  context: Kontekst
+  outcomes: Efekty
+  stack: Narzędzia i technologie
   experience: Doświadczenie
   projects: Projekt hobbystyczny
   ai: Narzędzia AI
@@ -73,7 +77,7 @@ experience:
         note: "Dwie aplikacje natywne (międzynarodowa i norweska): UIKit, SwiftUI, Combine; zespół 2–4 osób · utrzymanie od paź. 2026"
         bullets:
           - "Współprojektowałem i utrzymywałem modułową architekturę: ok. 70 pakietów Swift we wspólnej bazie kodu, z których 26 założyłem, m.in. warstwę sieciową i API (REST, GraphQL z Apollo, async/await), modele domenowe użytkownika, ciąży i dziecka oraz obsługę deep linków."
-          - "Zbudowałem i prowadziłem proces wydań obu aplikacji (2–6 wydań miesięcznie: fastlane i GitHub Actions do TestFlight i App Store, fastlane match, lint i testy w każdym PR); prowadziłem code review w zespole iOS i rozwijałem narzędzia zespołu, m.in. generator Sourcery tworzący szkielet nowego modułu."
+          - "Zbudowałem i prowadziłem proces wydań obu aplikacji (2–6 wydań miesięcznie: fastlane i GitHub Actions do TestFlight i App Store, fastlane match, lint i testy w każdym PR); odpowiadałem za code review w zespole iOS i rozwijałem narzędzia zespołu, m.in. generator Sourcery tworzący szkielet nowego modułu."
           - "Stworzyłem bibliotekę komponentów SwiftUI (osobne repo: 34 komponenty server-driven UI, katalog Playbook, testy snapshotowe), która renderuje ekrany opisane w GraphQL w aplikacjach UIKit."
           - "Zbudowałem moduły Onboarding, Offers i Sleep Sounds (silnik audio, timery odtwarzania w tle), widgety ekranu głównego (WidgetKit) oraz system motywów: kolory, typografia i odstępy zdefiniowane w jednym miejscu, dzięki czemu odświeżanie wyglądu nie wymaga zmian w kodzie modułów."
           - "Odpowiadałem za integracje zewnętrzne i partnerskie: Braze, AppsFlyer, Kevel (reklamy natywne), RevenueCat, Contentful, ubezpieczyciele If (Finlandia) i Tryg (Dania) oraz MitID (weryfikacja tożsamości)."
@@ -86,7 +90,7 @@ experience:
     start: kwi. 2020
     end: kwi. 2022
     bullets:
-      - "Odpowiadałem za stronę iOS reklam i odtwarzania wideo w zespole cross-platform (iOS/Android/web, Scrum): AVPlayer, HLS live i VOD, DRM FairPlay, reklamy server-side (Google DAI), Chromecast, AirPlay."
+      - "Odpowiadałem za reklamy i odtwarzanie wideo na iOS w zespole cross-platform (iOS/Android/web, Scrum): AVPlayer, HLS live i VOD, DRM FairPlay, reklamy server-side (Google DAI), Chromecast, AirPlay."
       - "Wdrożyłem Key Moments dla transmisji na żywo: zdarzenia meczu (gole, faule) odbierane przez socket i pokazywane jako nakładka na odtwarzaczu, z przewinięciem do danego momentu jednym dotknięciem."
       - "Zbudowałem zestawy testów odtwarzania i reklam (jednostkowe, snapshotowe, integracyjne, Gherkin) i utrzymywałem pipeline CI w Jenkinsie."
       - "Uczestniczyłem w rekrutacji iOS: oceniałem zadania rekrutacyjne i prowadziłem rozmowy techniczne."
@@ -98,7 +102,7 @@ experience:
     start: sty. 2022
     end: mar. 2022
     bullets:
-      - "Napisałem od zera aplikację Pick-Up dla chłodniczych skrytek paczkowych (Flutter, iOS i Android; lead developer w dwuosobowym zespole): API rezerwacji, zamówienia QR, otwieranie skrytek po GPS."
+      - "Napisałem od zera aplikację Pick-Up dla chłodniczych skrytek paczkowych (Flutter, iOS i Android; lead developer w dwuosobowym zespole): API rezerwacji, zamówienia z kodem QR, otwieranie skrytek z GPS."
 
   - role: Senior Software Developer (iOS)
     company: EUVIC
@@ -108,8 +112,8 @@ experience:
     start: sty. 2014
     end: kwi. 2020
     bullets:
-      - "Payr (norweski fintech, zespół anglojęzyczny, 2018–2020): stworzyłem od podstaw aplikację do zarządzania i opłacania rachunków, zintegrowaną z BankID i Vipps."
-      - "Rozwijałem Bosch Drivelog Connect (dane z auta przez Bluetooth / OBD2), SUBWAY Loss Prevention (obraz z kamer powiązany z transakcjami na żywo) i UPTIVO Trainer (fitness z urządzeniami zewnętrznymi)."
+      - "Payr (norweski fintech, zespół anglojęzyczny, 2018–2020): stworzyłem od podstaw aplikację do obsługi i opłacania rachunków, zintegrowaną z BankID i Vipps."
+      - "Rozwijałem Bosch Drivelog Connect (dane z pojazdu przez Bluetooth / OBD2), SUBWAY Loss Prevention (obraz z kamer powiązany z transakcjami na żywo) i UPTIVO Trainer (fitness z urządzeniami zewnętrznymi)."
 
   - role: iOS Developer
     company: Grupa SPOT, KiooiK
@@ -117,7 +121,7 @@ experience:
     start: cze. 2012
     end: gru. 2013
     bullets:
-      - "Napisałem aplikację mHOSP na iPada dla branży med-tech, aplikację z przepisami Dr. Oetker Rezeptideen i grę typu memory na iPada (Cocos2d), wszystko w Objective-C."
+      - "Napisałem aplikację mHOSP na iPada dla branży medycznej, aplikację z przepisami Dr. Oetker Rezeptideen i grę typu memory na iPada (Cocos2d), wszystkie w Objective-C."
 
   - role: PHP Developer
     company: eSKY, E NET PRODUCTION, RSI internet
@@ -128,6 +132,21 @@ experience:
     bullets: []
 
 ai: []
+
+# Portfolio pages after the two-page CV, one A4 page each, in this order.
+# Content: data/portfolio/<slug>.<lang>.yaml (schema in README).
+portfolio:
+  - agent-workflow
+  - maestro-qa-ui
+  - preglife-rn-app
+  - preglife-ios
+  - preglife-www
+  - cardboard-drama
+  - emdeline
+  - forge
+  - aloud
+  - phonetics
+  - pronunciation
 
 projects:
   - name: Sterownik ogrzewania podłogowego

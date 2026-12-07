@@ -1,0 +1,67 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Preglife app in React Native
+tagline: >-
+  The next-generation Preglife app for iOS and Android: one Expo codebase replacing two native apps,
+  local-first, in 11 languages, rated 4.9/5 on the App Store.
+
+facts:
+  - label: Role
+    value: Senior Mobile Engineer in the app team
+  - label: Period
+    value: May 2026 – present, live since Oct 2026
+  - label: Audience
+    value: Expectant and new parents, 11 markets
+  - label: My share
+    value: 125 commits, ~105k lines added
+
+context: >-
+  Preglife ran two native apps, iOS and Android, with separate code and separate analytics. The new app
+  replaces both from one React Native codebase and reached users as a regular store update, so every
+  existing user had to keep their data, settings and favourites, and every business metric had to continue
+  without a break.
+
+flow:
+  title: Local-first data path
+  steps:
+    - name: Screen
+      text: "Expo Router screens read data only through query hooks"
+    - name: Query
+      text: "TanStack Query observes local data; it is not the source of truth"
+    - name: SQLite
+      text: "One on-device database per owner (guest or account), with versioned migrations"
+    - name: Outbox
+      text: "Changes queue locally and sync when the network allows"
+    - name: Backend
+      text: "GraphQL (typed with codegen), REST and the CMS for 11 languages"
+
+blocks:
+  - title: Feature modules
+    bullets:
+      - "Tools hub with a pregnancy checklist (audience-specific rules and copy) and Wellness with per-market video."
+      - "Offers feed on GraphQL with generated types, redemption tracking and the offers-and-ads module, including carousel ads behind a Remote Config switch."
+      - "Each module end to end in TypeScript: screens, query hooks, SQLite data layer, analytics events."
+  - title: Analytics parity
+    bullets:
+      - "Events, ad impressions and conversions counted exactly as in the native apps, so dashboards continued across the switch."
+      - "Offer redemptions logged once per visit; Braze device ID attached to analytics events."
+  - title: Native layer and platform
+    bullets:
+      - "Braze bridge (Expo module): the SDK waits until JavaScript configures it, and events logged before start-up are kept and sent, so early in-app messages are not lost."
+      - "App-link files (AASA, assetlinks) generated from the app config; a shared encrypted .env (sops, age) instead of passing secrets around."
+  - title: Upgrade and quality
+    bullets:
+      - "Worked on the native-to-RN migration: so favourites and local data survive the move."
+      - "Maestro smoke flows with a backend chosen per run, started from the QA tool on page 02; analytics checked in E2E runs."
+
+outcomes:
+  - "Launched in October 2026 as a regular update of the existing store listings: users moved over without reinstalling or signing in again."
+  - "Business metrics kept their history: the new app reports the same events and ad counts as the apps it replaced."
+  - "One team and one codebase now serve iOS and Android in 11 languages."
+
+stack: ["React Native", "Expo", "TypeScript", "TanStack Query", "SQLite", "GraphQL", "Swift / Kotlin", "Braze", "Maestro"]
+
+links:
+  - label: App Store
+    url: https://apps.apple.com/app/id390427747
+  - label: Google Play
+    url: https://play.google.com/store/apps/details?id=com.gravid.gravid

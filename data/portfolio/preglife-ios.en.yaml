@@ -1,0 +1,61 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Preglife native iOS app
+tagline: >-
+  The native iOS pregnancy and baby app that served Preglife's users until the switch to React Native:
+  Swift and SwiftUI, a modular codebase of 70+ local packages and two apps from one repository.
+
+facts:
+  - label: Role
+    value: Senior iOS developer in a team of 2–4
+  - label: Period
+    value: May 2022 – present, maintenance since Oct 2026
+  - label: Apps
+    value: International and Norwegian apps, plus extensions
+  - label: My share
+    value: 512 commits, 26 of 73 packages created
+
+context: >-
+  Preglife's iOS app grew over many years in the hands of many developers. To keep shipping two to six times a month
+  without the codebase slowing the team down, we split it into small Swift packages with clear boundaries:
+  networking, domain models, services and one package per feature, each with its own tests.
+
+flow:
+  title: Shape of a feature
+  steps:
+    - name: Scaffold
+      text: "A Sourcery script generates a new feature package from a template"
+    - name: Domain
+      text: "Shared models for user, pregnancy and baby, used by every feature"
+    - name: Data
+      text: "Network and GraphQL services, CMS feed and content"
+    - name: UI
+      text: "SwiftUI screens built from the shared component library"
+    - name: Release
+      text: "fastlane lanes to TestFlight and the App Store for both apps"
+
+blocks:
+  - title: Architecture
+    bullets:
+      - "Created 26 of the 73 packages, including the networking layer, the domain models and the GraphQL service."
+      - "Wrote the Sourcery script that scaffolds feature packages, so new features start with the same structure."
+      - "Services shared by all features: Braze, feed, profile, launch options."
+  - title: Features
+    bullets:
+      - "Onboarding, settings, search, statistics, daily poll, tools, messaging and sleep sounds."
+      - "Partner offers and insurance flows, and the mindfulness section."
+      - "Home-screen widgets and deep links: the areas I worked on most."
+  - title: Component library
+    bullets:
+      - "Main author of the shared SwiftUI component library: 207 of its 370 commits."
+      - "Components checked with snapshot tests and shown in a Playbook catalogue."
+  - title: Quality and releases
+    bullets:
+      - "Unit tests in almost every package; SwiftLint, SwiftFormat and Periphery for dead code."
+      - "GitHub Actions for tests, lint and beta builds; fastlane with match signing for both apps."
+
+outcomes:
+  - "Four years of steady releases, 2–6 a month, across two apps from one codebase."
+  - "The modular setup let a small team work in parallel without stepping on each other."
+  - "Knowledge of the native app later guided the move to React Native (page 03)."
+
+stack: ["Swift", "SwiftUI", "Swift packages", "GraphQL", "Sourcery", "WidgetKit", "XCTest", "fastlane", "GitHub Actions"]

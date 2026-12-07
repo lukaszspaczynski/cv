@@ -1,0 +1,66 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Multi-agent development workflow
+tagline: >-
+  How I ship software with a team of AI coding agents: one shared rulebook for every project,
+  review before every push, and a token budget treated as an engineering constraint.
+
+facts:
+  - label: Role
+    value: Designer of the setup, tech lead for the agents
+  - label: Period
+    value: 2026 – present, in daily use
+  - label: Used in
+    value: "Preglife's React Native repo, nine personal projects"
+  - label: Team
+    value: "Me, up to three implementers plus reviewers"
+
+context: >-
+  Coding agents are fast, but left alone they drift: each project grows its own rules, long sessions
+  burn tokens and unreviewed code reaches main. In my setup I act as the tech lead: I decide, test
+  and approve; agents implement and review under written rules, and every project inherits the same
+  process from one place.
+
+flow:
+  title: Delivery loop for every change
+  steps:
+    - name: Plan
+      text: "/plan splits work into issues of up to ~600 changed lines (~300 for high-risk)"
+    - name: Implement
+      text: "An implementer agent works in its own git worktree and commits locally"
+    - name: Review + gate
+      text: "Reviewers chosen by risk run in parallel with a narrow gate: secrets, types, related tests"
+    - name: Fix
+      text: "A fresh implementer per round; after five rounds the task comes back to me"
+    - name: Ship
+      text: "One script rebases, pushes, opens the PR, comments and squash-merges"
+
+blocks:
+  - title: One shared core
+    bullets:
+      - "One repository holds the global rules, 8 generic agents, 24 skills, hooks and settings, linked into two Claude accounts (personal and work)."
+      - "A project adds only pointers: a short CLAUDE.md, a WORKFLOW.md with an agent contract (gate, risk areas, review checklist) and numbered product decisions."
+      - "Three levels of decision rights: decide alone, decide and inform, ask first (money, accounts, publishing)."
+      - "In Preglife's repo the team's rules take precedence; my layer stays local and leaves no trace in git or GitHub."
+  - title: Roles and review by risk
+    bullets:
+      - "The main session orchestrates; implementers and reviewers are separate agents that report in one line (READY, APPROVE, REQUEST_CHANGES)."
+      - "Docs get a Sonnet reviewer, regular PRs an Opus reviewer, high-risk PRs two rounds on two models. Reviewers never change code."
+      - "Review runs before the push, so a rejected round costs no CI run and no PR noise."
+      - "Up to three worktree agents at once; Termic runs parallel sessions across projects, accounts and a Windows PC."
+  - title: Token economy
+    bullets:
+      - "Model per role: cheap models for lookups and screenshot checks, the strongest only for high-risk review; tasks sized to fit a 200k-token context."
+      - "The orchestrator reads verdicts, never diffs; a hook condenses shell output (RTK) and large results are compressed (Headroom)."
+      - "Search first, read only the needed lines; unused skills and path-specific rules stay out of context; tokens measured per agent type."
+  - title: MCP, skills and hooks
+    bullets:
+      - "MCP: Serena (LSP code navigation), Context7 (current library docs), Figma, Jira and Confluence, Chrome automation."
+      - "Skills: product pipeline (idea → concept → plan), project setup and audit, push/pull, crash-log analysis, App Store copy."
+      - "Hooks put worktrees and builds on an external SSD; a watchdog stops hung xcodebuild and test processes."
+
+outcomes:
+  - "Nothing reaches GitHub without an approved review and a green gate; a push takes minutes, because the gate checks only the changed areas."
+  - "A new project gets the whole process from one skill and a bootstrap script; an audit mode removes drift from older ones."
+  - "My time goes to decisions, testing and approvals; implementation and first-line review are delegated."
+
+stack: ["Claude Code", "subagents & skills", "MCP", "Serena", "Context7", "Jira / Confluence", "Termic", "git worktrees", "RTK"]

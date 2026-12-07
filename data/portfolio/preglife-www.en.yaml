@@ -1,0 +1,60 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Preglife website
+tagline: >-
+  A new Preglife website built from scratch: server-rendered React, a design system fed straight from Figma,
+  and a repository set up from day one for working with AI agents.
+
+facts:
+  - label: Role
+    value: Co-author with another developer; design system and pages
+  - label: Period
+    value: Nov 2026
+  - label: Scope
+    value: Six pages, design system, cloud setup
+  - label: Scale
+    value: ~5.8k lines of TypeScript, 43 test files
+
+context: >-
+  The old website no longer matched the product or the brand. Rather than rework it, we started a new
+  one with two goals: pages that search engines can read without running JavaScript, and a design that
+  follows the Figma files without manual copying, so design and code stay in sync.
+
+flow:
+  title: From Figma to production
+  steps:
+    - name: Figma
+      text: "Designers keep colours, type and spacing as variables"
+    - name: Token export
+      text: "A custom Figma plugin exports them as design tokens"
+    - name: Tailwind
+      text: "Tokens become the Tailwind 4 theme; no hand-typed values"
+    - name: Components
+      text: "A component registry with a drift check against the design"
+    - name: Pages
+      text: "Server-rendered routes, deployed as a container to Cloud Run"
+
+blocks:
+  - title: Design system
+    bullets:
+      - "Wrote the Figma token export plugin and set up Tailwind CSS 4 on the exported tokens."
+      - "Component registry with a check that flags components drifting from the design."
+      - "Base components, header and footer shared by every page."
+  - title: Pages
+    bullets:
+      - "Built the Start, Insurance and Pregnancy Barometer pages."
+      - "Tests with Vitest, React Testing Library and MSW; accessibility checked with axe-core in the test suite."
+  - title: A repository ready for agents
+    bullets:
+      - "Set up the Claude Code layer: rules that load only for the paths they cover, implementer, designer and reviewer agents, and idea → concept → plan skills."
+      - "Each Jira task becomes a branch and a PR; an independent reviewer agent comments on every PR, high-risk PRs get two reviews, and main needs human approval."
+  - title: Platform (built with my teammate)
+    bullets:
+      - "React Router 8 in framework mode with server-side rendering, chosen for SEO and documented in a decision record."
+      - "Docker image on Cloud Run, staging and production in Terraform, security headers on every response, CI running lint, build and tests."
+
+outcomes:
+  - "From an empty repository to a working site with six pages in its first week."
+  - "Design changes reach the code through exported tokens instead of manual copying."
+  - "The team and its agents share one written rulebook, so new work follows the same patterns."
+
+stack: ["React 19", "TypeScript", "React Router 8", "Tailwind CSS 4", "Figma plugin", "Vitest", "axe-core", "Cloud Run", "Terraform"]

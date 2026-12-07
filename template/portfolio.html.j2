@@ -1,0 +1,48 @@
+{# One portfolio page per project, always starting on a new A4 page.
+   Fixed order: header, facts, context, flow (optional), blocks, outcomes, stack; links (optional) sit next to the title. #}
+{% for p in portfolio %}
+<section class="pf">
+  <header class="pf__head">
+    <p class="pf__kicker">{{ labels.portfolio }} · {{ "%02d" | format(loop.index) }}</p>
+    <h1 class="pf__title">{{ p.title }}{% if p.get("links") %}<span class="pf__links">{% for l in p.links %}{% if not loop.first %} · {% endif %}<a href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</span>{% endif %}</h1>
+    <p class="pf__tagline">{{ p.tagline }}</p>
+  </header>
+
+  <dl class="pf__facts">
+    {% for f in p.facts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}
+  </dl>
+
+  <div class="pf__section">
+    <h2>{{ labels.context }}</h2>
+    <p>{{ p.context }}</p>
+  </div>
+
+  {% if p.get("flow") %}
+  <div class="pf__section">
+    <h2>{{ p.flow.title }}</h2>
+    <ol class="pf__flow">
+      {% for s in p.flow.steps %}<li><span class="pf__step">{{ loop.index }}. {{ s.name }}</span><span class="pf__steptext">{{ s.text }}</span></li>{% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+
+  <div class="pf__blocks">
+    {% for b in p.blocks %}
+    <div class="pf__block">
+      <h3>{{ b.title }}</h3>
+      <ul class="bullets">{% for x in b.bullets %}<li>{{ x }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="pf__section">
+    <h2>{{ labels.outcomes }}</h2>
+    <ul class="bullets pf__outcomes">{% for o in p.outcomes %}<li>{{ o }}</li>{% endfor %}</ul>
+  </div>
+
+  <div class="pf__section pf__section--last">
+    <h2>{{ labels.stack }}</h2>
+    <ul class="pf__stack">{% for t in p.stack %}<li>{{ t }}</li>{% endfor %}</ul>
+  </div>
+</section>
+{% endfor %}

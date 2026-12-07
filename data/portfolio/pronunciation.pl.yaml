@@ -1,0 +1,59 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Pronunciation
+tagline: >-
+  Pakiet Swift, który na urządzeniu rozpoznaje fonemy w mowie angielskiej za pomocą modelu przekonwertowanego
+  do Core ML i ocenia każdą głoskę słowa.
+
+facts:
+  - label: Rola
+    value: Właściciel produktu i architekt; budowa z agentami AI
+  - label: Okres
+    value: Gru. 2026; wersja 0.1.0 w dwa dni
+  - label: Model
+    value: wav2vec2, Core ML 8-bit, ~300 MB na platformę
+  - label: Skala
+    value: ~10 tys. linii Swifta i Pythona, ~440 testów, 28 PR
+
+context: >-
+  Rozpoznawanie mowy podaje, jakie słowo padło, a nie który dźwięk był błędny. Pronunciation uruchamia na
+  telefonie model rozpoznający fonemy: słyszy same dźwięki, porównuje je z oczekiwanymi fonemami z Phonetics
+  i zwraca skalibrowaną ocenę każdego. Dźwięk nie opuszcza urządzenia i nie ma kosztów utrzymania.
+
+flow:
+  title: Od modelu badawczego do aplikacji
+  steps:
+    - name: Konwersja
+      text: "Model fonemów wav2vec2 z PyTorch do Core ML ze sprawdzeniem zgodności"
+    - name: Kwantyzacja
+      text: "Wagi 8-bitowe, żeby model zmieścił się w telefonie"
+    - name: Mapowanie
+      text: "Zbiór głosek modelu zmapowany na CMUdict, wspólny z Phonetics"
+    - name: Kalibracja
+      text: "Ocena GOP kalibrowana na ocenach ekspertów"
+    - name: Ocena
+      text: "Aloud dostaje ocenę 0–2 dla każdego fonemu, offline"
+
+blocks:
+  - title: Mowa na fonemy
+    bullets:
+      - "Model wav2vec2 dostrojony do rozpoznawania fonemów, przekonwertowany z PyTorch do Core ML i skwantyzowany do 8 bitów; zbiór głosek zmapowany na CMUdict."
+      - "Nad tym jedno wywołanie API: nagranie słowa i oczekiwane fonemy na wejściu, ocena 0–2 każdego fonemu na wyjściu, kalibrowana na ocenach ekspertów."
+  - title: Badania w Pythonie, produkt w Swifcie
+    bullets:
+      - "Narzędzia do konwersji, kwantyzacji i kalibracji w Pythonie; kod działający w aplikacji przeniesiony do Swifta."
+      - "Test end-to-end pilnuje, żeby oceny w Swifcie nie różniły się od ocen w Pythonie o więcej niż 0,001; skrypt mierzy wpływ ciszy wokół słowa."
+  - title: Dostarczenie dużego modelu
+    bullets:
+      - "Model jako binarny target SwiftPM (XCFramework) pobierany z wydania, więc repo aplikacji zostaje małe."
+      - "Aloud przypina konkretne wydanie i trzyma w pamięci jeden model naraz."
+  - title: Prywatność i koszty
+    bullets:
+      - "Bez serwera: bez wysyłania nagrań, bez opłat za zapytania, działa w trybie samolotowym."
+      - "Licencje modelu i danych sprawdzone i spisane jako decyzje przed użyciem."
+
+outcomes:
+  - "Wydanie 0.1.0 w dwa dni; trwa jego integracja z Aloud jako własnego modelu wymowy."
+  - "Ocena 3 s nagrania w 0,69 s na CPU Maca; na iPhonie jeszcze bez pomiaru."
+  - "28 PR i ~440 testów, w workflow z agentami ze strony 01."
+
+stack: ["Swift 6", "SwiftPM", "Core ML", "coremltools", "PyTorch", "wav2vec2", "Python (uv, numpy)", "pytest", "Swift Testing"]

@@ -1,0 +1,59 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Phonetics and g2p-training
+tagline: >-
+  A Swift package that turns English text into phonemes on the device, so an app can check pronunciation,
+  plus a custom model, trained on my own GPU, for words the dictionary lacks.
+
+facts:
+  - label: Role
+    value: Product owner and architect; built with AI agents
+  - label: Period
+    value: Dec 2026; Phonetics 0.1.0 in two days
+  - label: Used by
+    value: Aloud (previous page), for IPA and expected pronunciations
+  - label: Scale
+    value: ~16k lines of Swift, ~17k of Python, ~1,000 tests, 118 PRs
+
+context: >-
+  To tell a learner which sound went wrong, an app first has to know how each word should sound, in context:
+  "read" today is not "read" yesterday. Ready-made tools are either GPL-licensed or send text to a server. Phonetics
+  answers offline, uses only licence-clean data and says "unknown" instead of guessing.
+
+flow:
+  title: A chain of sources; the first answer wins
+  steps:
+    - name: Overrides
+      text: "Pronunciations the app sets for its own texts"
+    - name: Heteronyms
+      text: "Reading chosen from sentence cues: read, live, used"
+    - name: Function words
+      text: "48 short words: strong form shown, weak forms accepted"
+    - name: CMUdict
+      text: "The open pronunciation dictionary, converted to SQLite at build time"
+    - name: Morphology
+      text: "Possessive 's and hyphenated compounds built from parts"
+
+blocks:
+  - title: Pluggable chain
+    bullets:
+      - "Every source sits behind one protocol; the app decides the order. Each word gets an outcome (pronounced, ambiguous, unknown) and a list of accepted pronunciations."
+      - "Results carry a source version, so apps recompute stored words when the data changes."
+  - title: Built for the device
+    bullets:
+      - "A SwiftPM build plugin converts the dictionary to SQLite; custom syllabification and an IPA renderer for US English."
+      - "No GPL or eSpeak-derived data, so the package can ship in a paid App Store app."
+  - title: Spelling-to-sound model
+    bullets:
+      - "A DeepPhonemizer Transformer, ~1.9M parameters, ~4.4 MB in Core ML, loaded by a second product, PhoneticsG2P."
+      - "Half-precision arithmetic changed the output for 45 of 6,246 test words, so the model stores fp16 weights but computes in fp32 (one word still differs)."
+  - title: Training pipeline
+    bullets:
+      - "Training on a Windows GPU, driven from the Mac over SSH: resumes after a GPU crash, uses SHA-256 manifests and checks parity after Core ML conversion."
+      - "Quality report per run: word and phoneme error rates, stress accuracy, precision on real unknown words from Project Gutenberg."
+
+outcomes:
+  - "Phonetics 0.1.0 in two days; Aloud uses it for IPA and for the expected pronunciation of every word it scores."
+  - "The model on held-out dictionary words: ~7% phoneme error, ~86% stress accuracy, ~27% word error with stress (target set in advance: 28%)."
+  - "118 merged PRs and ~1,000 tests across both repos, built with the agent workflow from page 01."
+
+stack: ["Swift 6", "SwiftPM plugins", "SQLite", "Core ML", "CMUdict", "PyTorch", "DeepPhonemizer", "coremltools", "CUDA"]

@@ -1,0 +1,67 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Cardboard Drama
+tagline: >-
+  Gra logiczna w przesuwanie pudełek na iOS i Androida, zbudowana w moim jednoosobowym studiu z agentami AI:
+  nowa mechanika w każdym świecie i codzienne wyzwanie.
+
+facts:
+  - label: Rola
+    value: Założyciel, projektant gry i właściciel produktu
+  - label: Okres
+    value: Paź. – gru. 2026, wersja 1.0
+  - label: Zawartość
+    value: 3 światy po 60 poziomów, 9 języków
+  - label: Skala
+    value: Ponad 1000 PR, ~10 tys. testów, 248 decyzji
+
+context: >-
+  Chciałem pokazać, że jedna osoba może prowadzić prawdziwy produkt tak jak zespół: spisana koncepcja, kamienie
+  milowe, review każdej zmiany i wydanie w sklepie, a implementację robią agenci AI pod moim kierownictwem. Gra
+  logiczna w dwóch sklepach i dziewięciu językach to wymagający test: każdy poziom musi być rozwiązywalny, uczciwy i ciekawy.
+
+flow:
+  title: Jak poziom trafia do gracza
+  steps:
+    - name: Generowanie
+      text: "Generator tworzy kandydatów na poziomy z mechanik danego świata"
+    - name: Rozwiązanie
+      text: "Solver dowodzi, że poziom da się przejść, zapisuje rozwiązanie i ustala gwiazdki"
+    - name: Edycja
+      text: "Edytor poziomów w przeglądarce do ręcznego dopracowania, z wykrywaniem zakleszczeń"
+    - name: Kontrola
+      text: "Automatyczne testy obejmują każdy wydany poziom i cykl codziennych wyzwań"
+    - name: Gra
+      text: "Rendering w Skia, cofanie, podpowiedzi z zapisanego rozwiązania, postęp offline"
+
+blocks:
+  - title: Silnik gry
+    bullets:
+      - "Silnik w czystym TypeScripcie z cofaniem i ponawianiem ruchów, oddzielony od renderingu i w pełni pokryty testami."
+      - "Mechaniki łączą się między światami: dziury, przyciski, drzwi, lód, przełączniki, teleporty."
+      - "Własny generator i solver zamiast cudzych zestawów poziomów, więc nie ma ryzyka licencyjnego."
+  - title: Doświadczenie gracza
+    bullets:
+      - "Rendering w Skia i Reanimated; dźwięk, haptyka i lokalne przypomnienia."
+      - "Podpowiedź kosztuje jeden ruch i ogranicza poziom do dwóch gwiazdek; cofanie i restart nigdy nie są płatne."
+      - "Codzienne wyzwanie bez backendu: wygenerowany 180-dniowy cykl dołączony do aplikacji."
+  - title: Biznes i platforma
+    bullets:
+      - "Bez reklam: darmowe poziomy w każdym świecie, potem jednorazowe zakupy w aplikacji (RevenueCat), z przywracaniem zakupów i Chmurą rodzinną."
+      - "Rankingi w Game Center i Google Play Games przez lokalny moduł natywny; Firebase Analytics i Crashlytics."
+      - "Zapisy offline-first z wersjonowanymi schematami; wydania przez EAS i fastlane na gałęziach release."
+  - title: Proces studia
+    bullets:
+      - "248 numerowanych decyzji produktowych, każda z uzasadnieniem; kamienie milowe dla światów i wydań."
+      - "Każda zmiana przechodzi review agentów przed pushem, z szybkim gate'em; agenci pracują równolegle, jeden na drugiej maszynie."
+      - "Grafika i dźwięk generowane narzędziami AI, ze sprawdzonymi licencjami."
+
+outcomes:
+  - "Sześć tygodni od pierwszego commita do wersji 1.0 z trzema kompletnymi światami."
+  - "Ponad 1300 commitów i 1000 PR po review, z testami silnika, każdego poziomu i interfejsu."
+  - "Powtarzalny proces studia, używany też w moich pozostałych produktach z tego portfolio."
+
+stack: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "Zustand", "RevenueCat", "Firebase", "EAS / fastlane"]
+
+links:
+  - label: cardboarddrama.com
+    url: https://cardboarddrama.com

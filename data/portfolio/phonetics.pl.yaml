@@ -1,0 +1,59 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Phonetics i g2p-training
+tagline: >-
+  Pakiet Swift, który zamienia tekst angielski na fonemy na urządzeniu, żeby aplikacja mogła ocenić wymowę,
+  oraz własny model dla słów spoza słownika, trenowany na własnym GPU.
+
+facts:
+  - label: Rola
+    value: Właściciel produktu i architekt; budowa z agentami AI
+  - label: Okres
+    value: Gru. 2026; Phonetics 0.1.0 w dwa dni
+  - label: Zastosowanie
+    value: Aloud (poprzednia strona) – IPA i oczekiwana wymowa
+  - label: Skala
+    value: ~16 tys. linii Swifta, ~17 tys. Pythona, ~1000 testów, 118 PR
+
+context: >-
+  Żeby powiedzieć uczącemu się, który dźwięk nie wyszedł, aplikacja musi najpierw wiedzieć, jak słowo powinno
+  brzmieć, i to w kontekście: „read” dziś to nie „read” wczoraj. Gotowe narzędzia mają licencję GPL albo wysyłają
+  tekst na serwer. Phonetics działa offline, korzysta tylko z danych o czystej licencji i mówi „nie wiem”, zamiast zgadywać.
+
+flow:
+  title: Łańcuch źródeł; wygrywa pierwsza odpowiedź
+  steps:
+    - name: Nadpisania
+      text: "Wymowa ustawiona przez aplikację dla jej tekstów"
+    - name: Heteronimy
+      text: "Wybór wymowy z kontekstu zdania: read, live, used"
+    - name: Słowa funkcyjne
+      text: "48 krótkich słów: forma mocna, akceptowane formy słabe"
+    - name: CMUdict
+      text: "Otwarty słownik wymowy, zamieniany na SQLite przy budowaniu"
+    - name: Morfologia
+      text: "Dzierżawcze 's i złożenia z łącznikiem budowane z części"
+
+blocks:
+  - title: Wymienne źródła
+    bullets:
+      - "Każde źródło za jednym protokołem, kolejność ustala aplikacja. Każde słowo dostaje status (znane, niejednoznaczne, nieznane) i listę akceptowanych wymów."
+      - "Wyniki zawierają wersję źródła, więc aplikacja przelicza zapisane słowa po zmianie danych."
+  - title: Na urządzeniu
+    bullets:
+      - "Plugin SwiftPM zamienia słownik na SQLite; własny podział na sylaby i zapis IPA dla angielskiego US."
+      - "Bez danych na licencji GPL i pochodnych eSpeak, więc pakiet może trafić do płatnej aplikacji w App Store."
+  - title: Model pisownia → wymowa
+    bullets:
+      - "Transformer DeepPhonemizer, ~1,9 mln parametrów, ~4,4 MB w Core ML, ładowany przez drugi produkt, PhoneticsG2P."
+      - "Obliczenia w fp16 zmieniły wynik 45 z 6246 słów testowych, więc model ma wagi fp16 i obliczenia fp32 (nadal różni się jedno słowo)."
+  - title: Pipeline treningu
+    bullets:
+      - "Trening na GPU w Windowsie sterowany z Maca przez SSH: wznawianie po awarii GPU, manifesty SHA-256, kontrola zgodności po konwersji do Core ML."
+      - "Raport jakości z każdego przebiegu: błąd słów i fonemów, trafność akcentu, precyzja na rzeczywistych nieznanych słowach z Project Gutenberg."
+
+outcomes:
+  - "Phonetics 0.1.0 w dwa dni; Aloud korzysta z niego przy IPA i oczekiwanej wymowie każdego ocenianego słowa."
+  - "Model na wydzielonym zbiorze testowym ze słownika: ~7 % błędu fonemów, ~86 % trafności akcentu, ~27 % błędu słów z akcentem (próg ustalony z góry: 28 %)."
+  - "118 PR i ~1000 testów w obu repozytoriach, w workflow z agentami ze strony 01."
+
+stack: ["Swift 6", "pluginy SwiftPM", "SQLite", "Core ML", "CMUdict", "PyTorch", "DeepPhonemizer", "coremltools", "CUDA"]

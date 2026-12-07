@@ -1,0 +1,65 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Emdeline
+tagline: >-
+  Czytnik Markdown na macOS, który pokazuje dokumenty jak dobrą książkę: motywy, diagramy, wzory i dwukolumnowy
+  tryb książkowy, w pełni offline, bez konta i bez zbierania danych.
+
+facts:
+  - label: Rola
+    value: Założyciel i właściciel produktu; budowa z agentami AI
+  - label: Okres
+    value: Lis. – gru. 2026, wersja 1.0
+  - label: Dystrybucja
+    value: Mac App Store, 2,99 USD jednorazowo, 9 języków
+  - label: Skala
+    value: 394 PR, ~2500 testów, 58 decyzji produktowych
+
+context: >-
+  Markdown jest wszędzie, od README po notatki i dokumenty pisane przez AI, ale na Macu wyświetla się jako surowy
+  tekst albo otwiera w edytorze. Emdeline to celowo tylko czytnik: otwiera plik lub folder i sprawia,
+  że czyta się go przyjemnie, bez konfiguracji i bez wysyłania czegokolwiek.
+
+flow:
+  title: Ścieżka renderowania
+  steps:
+    - name: Plik
+      text: "Plik lub folder otwierany przez zakładki security-scoped, w sandboxie"
+    - name: Parsowanie
+      text: "cmark-gfm w Swifcie, wybrany po teście szybkości na pliku 1 MB"
+    - name: Rendering
+      text: "HTML w WebKit z dołączonymi highlight.js, KaTeX i Mermaid"
+    - name: Motyw
+      text: "Motywy do czytania, fonty i opcjonalny tryb książkowy ze stronami"
+    - name: Obserwacja
+      text: "Automatyczne odświeżenie, gdy plik zmieni się na dysku"
+
+blocks:
+  - title: Funkcje czytnika
+    bullets:
+      - "Spis treści, wyszukiwanie, linki między plikami, przeglądanie folderów i „Otwórz w edytorze”."
+      - "Tryb książkowy dzieli dokument na prawdziwe strony do przewracania, z inteligentnym łamaniem."
+      - "Rozszerzenie Quick Look i miniatury w Finderze korzystają ze wspólnego modułu renderowania WebKit."
+  - title: Prywatność i App Store
+    bullets:
+      - "Sandbox i Mac App Store od pierwszego commita; licencja każdej zależności z listy dozwolonych."
+      - "Wszystkie zasoby w aplikacji, nic nie jest pobierane z internetu; testy nie przechodzą, jeśli kod sięgnie do sieci."
+      - "Płatność jednorazowa, bez zakupów w aplikacji i subskrypcji: zero kodu StoreKit."
+  - title: Architektura i jakość
+    bullets:
+      - "Swift 6 i SwiftUI w sześciu lokalnych pakietach: Markdown, rendering, widok web, dostęp do plików, motywy, sesja."
+      - "Osiem dokumentów decyzji architektonicznych; testy jednostkowe, UI, dostępności, wydajności i fuzzingowe."
+      - "Skrypt wydania z fastlane do TestFlight i App Store Connect; opis w sklepie trzymany w repo."
+  - title: Lokalizacja i premiera
+    bullets:
+      - "Tłumaczenia na dziewięć języków wewnętrznym narzędziem AI, z tonem, słownikiem i limitami długości dla każdego tekstu."
+      - "Strona produktu emdeline.app oraz narzędzia do nagrywania zrzutów i wideo do sklepu."
+
+outcomes:
+  - "Od pierwszego commita do otagowanej wersji 1.0 w dziewięć dni: 374 commity i 394 PR, każdy po review przed merge'em."
+  - "Natywny produkt na macOS z renderowaniem offline, procesem wydań do App Store i dziewięcioma językami, prowadzony przez jedną osobę z agentami."
+
+stack: ["Swift 6", "SwiftUI", "WebKit", "cmark-gfm", "KaTeX / Mermaid", "Quick Look", "fastlane", "XCTest", "String Catalogs"]
+
+links:
+  - label: emdeline.app
+    url: https://emdeline.app

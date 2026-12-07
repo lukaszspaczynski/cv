@@ -1,0 +1,59 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Pronunciation
+tagline: >-
+  A Swift package that recognises phonemes in spoken English on the device, using a speech model
+  converted to Core ML, and scores every sound of a word.
+
+facts:
+  - label: Role
+    value: Product owner and architect; built with AI agents
+  - label: Period
+    value: Dec 2026; 0.1.0 released in two days
+  - label: Model
+    value: wav2vec2, 8-bit Core ML, ~300 MB per platform
+  - label: Scale
+    value: ~10k lines of Swift and Python, ~440 tests, 28 PRs
+
+context: >-
+  Speech recognition says which word it heard, not which sound was wrong. Pronunciation runs a phoneme
+  recognition model on the phone: it hears the sounds themselves, compares them with the expected phonemes
+  from Phonetics and returns a calibrated score for each. Audio never leaves the device and there are no running costs.
+
+flow:
+  title: From research model to app
+  steps:
+    - name: Convert
+      text: "wav2vec2 phoneme model from PyTorch to Core ML, with a parity check"
+    - name: Quantise
+      text: "8-bit weights, small enough to run on a phone"
+    - name: Map
+      text: "The model's phone set mapped to CMUdict, shared with Phonetics"
+    - name: Calibrate
+      text: "Goodness-of-pronunciation scores calibrated on expert ratings"
+    - name: Score
+      text: "Aloud gets a 0–2 score for every phoneme, offline"
+
+blocks:
+  - title: Speech to phonemes
+    bullets:
+      - "A wav2vec2 model fine-tuned to output phonemes, converted from PyTorch to Core ML and quantised to 8-bit; its phone set mapped to CMUdict."
+      - "On top of that, one call: audio of a word plus expected phonemes in, a 0–2 score per phoneme out, calibrated on expert ratings."
+  - title: Python research, Swift product
+    bullets:
+      - "Conversion, quantisation and calibration tools in Python; the runtime ported to Swift."
+      - "An end-to-end check keeps Swift scores within 0.001 of Python; a script measures how silence around a word moves the scores."
+  - title: Shipping a large model
+    bullets:
+      - "The model ships as a SwiftPM binary target (XCFramework) downloaded from a release, so the app repo stays small."
+      - "Aloud pins an exact release and keeps one model in memory at a time."
+  - title: Privacy and cost
+    bullets:
+      - "No server: no audio upload, no per-request fees, works in aeroplane mode."
+      - "Model and data licences reviewed and recorded as decisions before use."
+
+outcomes:
+  - "Release 0.1.0 in two days; being integrated into Aloud as its in-house pronunciation model."
+  - "3 s of audio scored in 0.69 s on a Mac CPU; iPhone not measured yet."
+  - "28 merged PRs and ~440 tests, built with the agent workflow from page 01."
+
+stack: ["Swift 6", "SwiftPM", "Core ML", "coremltools", "PyTorch", "wav2vec2", "Python (uv, numpy)", "pytest", "Swift Testing"]

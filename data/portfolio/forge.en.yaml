@@ -1,0 +1,63 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Forge
+tagline: >-
+  An AI-assisted tool that turns a client's rough product idea into a reviewed, signed-off concept document,
+  with a consultant in the loop and AI costs kept under hard limits.
+
+facts:
+  - label: Role
+    value: Product owner and architect; built with AI agents
+  - label: Period
+    value: Oct – Nov 2026, now in production
+  - label: Users
+    value: Clients (no account) and consultants
+  - label: Scale
+    value: ~18k lines of TypeScript, ~790 tests, 100 PRs
+
+context: >-
+  Clients of a software house come with a rough idea and few details. Turning that into a concept a team
+  can estimate takes many rounds of emails and calls. Forge runs those rounds in a structured way: the client
+  talks to an AI partner, answers questions tailored to the idea, and a consultant reviews every version
+  of the concept before the client signs it off.
+
+flow:
+  title: From idea to signed-off concept
+  steps:
+    - name: Case
+      text: "A consultant opens a case; the client gets a link by email, no account needed"
+    - name: Dialogue
+      text: "The client talks the idea through with an AI partner, in English or Polish"
+    - name: Wizard
+      text: "The AI generates questions tailored to the idea; the client ends the round"
+    - name: Concept
+      text: "The AI writer updates only the changed sections and logs new decisions"
+    - name: Sign-off
+      text: "The consultant reviews, rounds repeat, the client signs off and gets a PDF"
+
+blocks:
+  - title: Five AI roles, one document
+    bullets:
+      - "Separate roles for dialogue, question wizard, concept writer, translator and a moderator that polishes the consultant's text."
+      - "The concept is 11 sections plus an append-only decision log; each round returns only what changed, so long cases stay cheap."
+      - "AI output is limited to a Markdown subset that the web page and the PDF render alike."
+  - title: Cost and reliability
+    bullets:
+      - "Monthly and per-case spending limits: each call reserves its estimated cost first, then the real token usage is recorded."
+      - "Time budgets per call, a stall detector for streaming, a retry with a larger output budget when the concept is cut off."
+      - "Background AI work runs item by item with retries; reservations are reconciled after a crash. A fake-AI mode makes development cost nothing."
+  - title: Two languages, two audiences
+    bullets:
+      - "Translation at the boundary: the client sees only their language, staff see the original next to the translation."
+      - "The model is chosen per case from a list the admin manages; provider API keys are stored encrypted."
+  - title: Built to run on modest hosting
+    bullets:
+      - "Expo Web front end, Fastify API on Node 22, MySQL, shared types and validation in one monorepo."
+      - "Shared hosting forced choices: argon2id hashing in WebAssembly, PDFs rendered in a capped worker thread, email through an outbox with retries."
+      - "Secrets in sops/age, one-command deploy; a pre-push gate replaces PR CI, full checks run nightly."
+
+outcomes:
+  - "A client's idea becomes a structured, reviewed concept in a few guided rounds instead of an open-ended email thread."
+  - "AI spending cannot exceed the limits set per month and per case; every call is accounted for."
+  - "Shipped to production in five weeks: 100 merged PRs, ~790 automated tests, 21 recorded product decisions, built with the agent workflow from page 01."
+
+stack: ["TypeScript", "Expo Web", "Node.js", "Fastify", "MySQL", "Claude API", "streaming", "sops / age", "GitHub Actions"]

@@ -1,0 +1,66 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Aplikacja Preglife w React Native
+tagline: >-
+  Nowa aplikacja Preglife na iOS i Androida: jedna baza kodu w Expo zamiast dwóch natywnych aplikacji,
+  local-first, w 11 językach, ocena 4,9/5 w App Store.
+
+facts:
+  - label: Rola
+    value: Senior Mobile Engineer w zespole aplikacji
+  - label: Okres
+    value: Od maja 2026, na produkcji od paź. 2026
+  - label: Odbiorcy
+    value: Przyszli i młodzi rodzice, 11 rynków
+  - label: Mój udział
+    value: 125 commitów, ~105 tys. dodanych linii
+
+context: >-
+  Preglife miał dwie natywne aplikacje, iOS i Android, z osobnym kodem i osobną analityką. Nowa aplikacja
+  zastępuje obie jedną bazą kodu w React Native i trafiła do użytkowników jako zwykła aktualizacja w sklepie,
+  więc nikt nie mógł stracić danych, ustawień ani ulubionych, a metryki biznesowe – ciągłości.
+
+flow:
+  title: Ścieżka danych local-first
+  steps:
+    - name: Ekran
+      text: "Ekrany Expo Router czytają dane tylko przez hooki zapytań"
+    - name: Zapytania
+      text: "TanStack Query obserwuje dane lokalne; nie jest źródłem prawdy"
+    - name: SQLite
+      text: "Lokalna baza dla każdego właściciela (gościa lub konta), z wersjonowanymi migracjami"
+    - name: Outbox
+      text: "Zmiany czekają lokalnie i synchronizują się, gdy jest sieć"
+    - name: Backend
+      text: "GraphQL (typy z codegen), REST i CMS dla 11 języków"
+
+blocks:
+  - title: Moduły funkcjonalne
+    bullets:
+      - "Sekcja narzędzi z checklistą ciążową (reguły i teksty zależne od odbiorcy) oraz Wellness z wideo dla każdego rynku."
+      - "Feed ofert na GraphQL z generowanymi typami, śledzenie realizacji oraz moduł ofert i reklam, w tym karuzela reklam włączana flagą w Remote Config."
+      - "Każdy moduł od początku do końca w TypeScripcie: ekrany, hooki zapytań, warstwa danych SQLite, zdarzenia analityczne."
+  - title: Ciągłość analityki
+    bullets:
+      - "Zdarzenia, wyświetlenia i konwersje reklam liczone dokładnie jak w natywnych aplikacjach, więc dashboardy zachowały ciągłość."
+      - "Realizacja oferty logowana raz na wizytę; identyfikator urządzenia Braze dołączony do zdarzeń."
+  - title: Warstwa natywna i platforma
+    bullets:
+      - "Bridge do Braze (moduł Expo): SDK czeka, aż JavaScript go skonfiguruje, a zdarzenia sprzed startu są zachowywane i wysyłane, więc wczesne komunikaty in-app nie giną."
+      - "Pliki app-linków (AASA, assetlinks) generowane z konfiguracji aplikacji; wspólny szyfrowany .env (sops, age) zamiast przesyłania sekretów."
+  - title: Przejście i jakość
+    bullets:
+      - "Praca nad migracją z aplikacji natywnych: ulubione i dane lokalne, które przetrwały przeniesienie do nowej aplikacji."
+      - "Testy smoke w Maestro z backendem wybieranym dla każdego przebiegu, uruchamiane z narzędzia QA (strona 02); analityka sprawdzana w testach E2E."
+
+outcomes:
+  - "Premiera w październiku 2026 jako zwykła aktualizacja istniejących aplikacji w sklepach: użytkownicy przeszli bez reinstalacji i ponownego logowania."
+  - "Metryki biznesowe zachowały historię: nowa aplikacja raportuje te same zdarzenia i liczniki reklam co zastąpione aplikacje."
+  - "Jeden zespół i jedna baza kodu obsługują teraz iOS i Androida w 11 językach."
+
+stack: ["React Native", "Expo", "TypeScript", "TanStack Query", "SQLite", "GraphQL", "Swift / Kotlin", "Braze", "Maestro"]
+
+links:
+  - label: App Store
+    url: https://apps.apple.com/app/id390427747
+  - label: Google Play
+    url: https://play.google.com/store/apps/details?id=com.gravid.gravid

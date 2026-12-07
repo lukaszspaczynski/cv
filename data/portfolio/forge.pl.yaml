@@ -1,0 +1,63 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Forge
+tagline: >-
+  Narzędzie z AI, które przekształca ogólny pomysł klienta w zweryfikowaną i zaakceptowaną koncepcję produktu,
+  z udziałem konsultanta i przy twardych limitach kosztów AI.
+
+facts:
+  - label: Rola
+    value: Właściciel produktu i architekt; budowa z agentami AI
+  - label: Okres
+    value: Paź. – lis. 2026, potem na produkcji
+  - label: Użytkownicy
+    value: Klienci (bez konta) i konsultanci
+  - label: Skala
+    value: ~18 tys. linii TypeScriptu, ~790 testów, 100 PR
+
+context: >-
+  Klienci software house'u przychodzą z ogólnym pomysłem i niewieloma szczegółami. Przekucie go w koncepcję,
+  którą zespół może wycenić, zajmuje wiele rund maili i rozmów. Forge prowadzi te rundy w uporządkowany sposób:
+  klient rozmawia z partnerem AI, odpowiada na pytania dopasowane do pomysłu, a konsultant przegląda każdą
+  wersję koncepcji, zanim klient ją zaakceptuje.
+
+flow:
+  title: Od pomysłu do zaakceptowanej koncepcji
+  steps:
+    - name: Sprawa
+      text: "Konsultant zakłada sprawę; klient dostaje link mailem, bez rejestracji"
+    - name: Rozmowa
+      text: "Klient omawia pomysł z partnerem AI, po polsku lub angielsku"
+    - name: Kreator
+      text: "AI generuje pytania dopasowane do pomysłu; klient kończy rundę"
+    - name: Koncepcja
+      text: "AI aktualizuje tylko zmienione sekcje i zapisuje nowe decyzje"
+    - name: Akceptacja
+      text: "Konsultant przegląda, rundy się powtarzają, klient akceptuje i dostaje PDF"
+
+blocks:
+  - title: Pięć ról AI, jeden dokument
+    bullets:
+      - "Osobne role: rozmówca, kreator pytań, autor koncepcji, tłumacz i moderator, który wygładza tekst konsultanta."
+      - "Koncepcja to 11 sekcji i dziennik decyzji tylko do dopisywania; każda runda zwraca tylko zmiany, więc długie sprawy są tanie."
+      - "Markdown z AI jest ograniczony do podzbioru, który strona i PDF renderują tak samo."
+  - title: Koszty i niezawodność
+    bullets:
+      - "Limity wydatków miesięczne i na sprawę: każde wywołanie najpierw rezerwuje szacowany koszt, potem zapisuje faktyczne zużycie tokenów."
+      - "Limity czasu na wywołanie, wykrywanie zawieszonego streamingu, ponowienie z większym budżetem, gdy koncepcja zostanie ucięta."
+      - "Praca AI w tle przebiega element po elemencie z ponowieniami; rezerwacje są rozliczane po awarii. Tryb fake AI pozwala pracować nad kodem za darmo."
+  - title: Dwa języki, dwie grupy odbiorców
+    bullets:
+      - "Tłumaczenie na styku klienta i zespołu: klient widzi tylko swój język, zespół widzi oryginał obok tłumaczenia."
+      - "Model wybierany dla sprawy z listy zarządzanej przez admina; klucze API dostawców są szyfrowane."
+  - title: Na skromnym hostingu
+    bullets:
+      - "Frontend w Expo Web, API w Fastify na Node 22, MySQL, wspólne typy i walidacja w jednym monorepo."
+      - "Hosting współdzielony wymusił wybory: hasła argon2id przez WebAssembly, PDF w ograniczonym wątku roboczym, maile przez outbox z ponowieniami."
+      - "Sekrety w sops/age, wdrożenie jednym poleceniem; gate przed pushem zamiast CI na PR, pełne testy co noc."
+
+outcomes:
+  - "Pomysł klienta staje się uporządkowaną, sprawdzoną koncepcją w kilku prowadzonych rundach zamiast niekończącej się wymiany maili."
+  - "Wydatki na AI nie przekraczają limitu miesięcznego ani limitu sprawy; każde wywołanie jest rozliczone."
+  - "Na produkcji po pięciu tygodniach: 100 PR, ~790 testów automatycznych, 21 spisanych decyzji produktowych; całość zbudowana w workflow z agentami ze strony 01."
+
+stack: ["TypeScript", "Expo Web", "Node.js", "Fastify", "MySQL", "Claude API", "streaming", "sops / age", "GitHub Actions"]

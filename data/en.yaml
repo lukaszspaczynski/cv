@@ -3,6 +3,10 @@ locale: en
 file_suffix: EN
 
 labels:
+  portfolio: Portfolio
+  context: Context
+  outcomes: Outcomes
+  stack: Tools & technologies
   experience: Experience
   projects: Hobby project
   ai: AI tooling
@@ -64,8 +68,8 @@ experience:
           - "Designed and built the migration of native-app data into the on-device SQLite database (local-first) for signed-in and guest users: 100k+ users migrated automatically via a regular app update since the October 2026 launch."
           - "Own the native layer of the RN app: Expo modules in Kotlin and Swift, including a Braze bridge (deferred SDK initialisation, in-app message actions) and a home-screen widget for iOS (WidgetKit) and Android (Glance)."
           - "Own the offers-and-ads module and the account-sharing feature (one account for both parents); also built three further feature modules end to end in TypeScript: React Native screens, TanStack Query hooks, SQLite data layer and analytics events."
-          - "Set up Maestro E2E tests in GitHub Actions: screen recording and analytics-event report per run; defined lint-enforced conventions so flows can be authored with an AI coding agent."
-          - "Automated AASA/assetlinks generation from the app config; added an encrypted shared .env (sops, age)."
+          - "Set up Maestro E2E tests in GitHub Actions, with a screen recording and an analytics-event report for each run; defined lint-enforced conventions so flows can be authored with an AI coding agent."
+          - "Automated generation of app-link files (AASA, assetlinks) from the app config; added an encrypted, shared .env (sops, age)."
       - title: Native iOS
         start: May 2022
         end: present
@@ -88,7 +92,7 @@ experience:
       - "Owned the iOS side of ads and video playback in a cross-platform Scrum team (iOS, Android, web): AVPlayer, HLS live/VOD, FairPlay DRM, server-side ad insertion (Google DAI), Chromecast, AirPlay."
       - "Delivered Key Moments for live streams: match events (goals, fouls) received over a socket and shown as an overlay on the player, with one-tap seek to the moment."
       - "Built the playback and ads test suites (unit, snapshot, integration, Gherkin) and maintained Jenkins CI."
-      - "Took part in hiring iOS engineers: reviewed take-home assignments and conducted technical interviews."
+      - "Helped hire iOS engineers: reviewed take-home assignments and conducted technical interviews."
 
   - role: Flutter Developer (side contract)
     company: Coolomat
@@ -107,7 +111,7 @@ experience:
     start: Jan 2014
     end: Apr 2020
     bullets:
-      - "Payr (Norwegian fintech, English-speaking team, 2018–2020): built a bill management and payment app from scratch, integrated with BankID and Vipps."
+      - "Payr (Norwegian fintech, English-speaking team, 2018–2020): built a bill-management and payment app from scratch, integrated with BankID and Vipps."
       - "Developed Bosch Drivelog Connect (car data over Bluetooth / OBD2), SUBWAY Loss Prevention (camera footage matched to live transactions) and UPTIVO Trainer (fitness app working with external devices)."
 
   - role: iOS Developer
@@ -127,6 +131,21 @@ experience:
     bullets: []
 
 ai: []
+
+# Portfolio pages after the two-page CV, one A4 page each, in this order.
+# Content: data/portfolio/<slug>.<lang>.yaml (schema in README).
+portfolio:
+  - agent-workflow
+  - maestro-qa-ui
+  - preglife-rn-app
+  - preglife-ios
+  - preglife-www
+  - cardboard-drama
+  - emdeline
+  - forge
+  - aloud
+  - phonetics
+  - pronunciation
 
 projects:
   - name: Underfloor heating controller

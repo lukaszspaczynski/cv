@@ -1,0 +1,59 @@
+# Strona portfolio: jedna strona A4. Schemat: README, "Portfolio pages".
+title: Aloud
+tagline: >-
+  Natywna aplikacja iOS do ćwiczenia wymowy angielskiej przez czytanie tekstów na głos; całe przetwarzanie
+  mowy odbywa się na urządzeniu.
+
+facts:
+  - label: Rola
+    value: Właściciel produktu i architekt; budowa z agentami AI
+  - label: Okres
+    value: Lis. – gru. 2026, w budowie (TestFlight w planie)
+  - label: Platforma
+    value: iOS 27, Swift 6, SwiftUI; w pełni offline
+  - label: Skala
+    value: ~41 tys. linii Swifta (połowa to testy), ~1100 testów, 133 PR
+
+context: >-
+  Osoby uczące się angielskiego rzadko dowiadują się, jak naprawdę brzmią. Aloud czyta tekst na głos, słucha,
+  jak użytkownik czyta go sam, i pokazuje, które słowa i dźwięki wymagają pracy, z listą słów do ćwiczenia.
+  Nagrania, transkrypcje i teksty nie opuszczają telefonu: bez konta, bez kosztów serwera, bez obaw o prywatność.
+
+flow:
+  title: Od tekstu do informacji zwrotnej
+  steps:
+    - name: Tekst
+      text: "Normalizacja i podział na słowa z pozycjami w tekście"
+    - name: Odsłuch
+      text: "Synteza mowy czyta tekst i podświetla kolejne słowa"
+    - name: Nagranie
+      text: "Mikrofon nagrywa w 16 kHz, gdy użytkownik czyta"
+    - name: Rozpoznanie
+      text: "Rozpoznawanie mowy na urządzeniu; słowa dopasowane do tekstu"
+    - name: Ocena
+      text: "Wynik dla słów i ocena głosek z własnego modelu Core ML"
+
+blocks:
+  - title: Architektura modułowa
+    bullets:
+      - "Lokalny pakiet Swift z osobnym targetem na moduł: czysta logika (tekst, dopasowanie, ocena), adapter na każdy framework Apple, moduły funkcji."
+      - "Cienki target aplikacji z composition root; kontrakty pozwalają wymienić silnik oceny bez zmian w ekranach."
+  - title: Mowa na urządzeniu
+    bullets:
+      - "Apple SpeechAnalyzer do rozpoznawania, AVFoundation do nagrywania i syntezy mowy."
+      - "Model Core ML (825 MB) jako binarny target SwiftPM; jeden model w pamięci naraz, limit czasu i ciche przejście na ocenę samych słów."
+  - title: Własne pakiety językowe
+    bullets:
+      - "Oczekiwana wymowa i IPA z pakietu Phonetics, ocena głosek z pakietu Pronunciation (kolejne strony)."
+      - "Każdy pakiet wersjonowany i przypięty do konkretnego wydania."
+  - title: Jakość i proces
+    bullets:
+      - "Ścisła współbieżność Swift 6, Swift Testing i testy smoke w XCUITest; przed każdym pushem SwiftLint, build i testy."
+      - "31 spisanych decyzji produktowych; 7 analiz technicznych (spike) przed kodem aplikacji."
+
+outcomes:
+  - "Działa pełna ścieżka czytania na głos na wbudowanych usługach mowy iOS; trwa integracja własnego modelu wymowy."
+  - "133 PR i ~1100 testów automatycznych w pierwszych ośmiu dniach, w workflow z agentami ze strony 01."
+  - "Prywatność z założenia: nic, co użytkownik mówi lub czyta, nie opuszcza urządzenia."
+
+stack: ["Swift 6", "SwiftUI", "SwiftPM", "Speech", "AVFoundation", "Core ML", "Swift Testing", "XCUITest", "SwiftLint"]

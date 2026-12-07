@@ -1,0 +1,67 @@
+# Portfolio page: one A4 page. Schema: README, "Portfolio pages".
+title: Cardboard Drama
+tagline: >-
+  A box-pushing puzzle game for iOS and Android: easy to grasp in ten seconds, with a new mechanic in every
+  themed world and a daily challenge, built by my one-person studio with a team of AI agents.
+
+facts:
+  - label: Role
+    value: Founder, game designer and product owner
+  - label: Period
+    value: Oct – Dec 2026, version 1.0
+  - label: Content
+    value: 3 themed worlds of 60 levels each, 9 languages
+  - label: Scale
+    value: 1,000+ PRs, ~10k tests, 248 product decisions
+
+context: >-
+  I wanted to prove that one person can run a real product the way a team does: a written concept, milestones,
+  review of every change and a store release, with implementation done by AI agents under my direction.
+  A puzzle game is a demanding test: every level must be solvable, fair and fun, in two stores and nine languages.
+
+flow:
+  title: How a level reaches the player
+  steps:
+    - name: Generate
+      text: "A generator builds candidate levels from the world's mechanics"
+    - name: Solve
+      text: "A solver proves each level solvable, stores the solution and sets the star rating"
+    - name: Edit
+      text: "A browser-based level editor for hand-tuning, with deadlock detection"
+    - name: Check
+      text: "Automated checks cover every shipped level and the daily cycle"
+    - name: Play
+      text: "Skia rendering, undo, hints from the stored solution, offline progress"
+
+blocks:
+  - title: Game engine
+    bullets:
+      - "Pure TypeScript engine with undo and redo, separate from rendering and fully unit-tested."
+      - "Mechanics combine across worlds: holes, buttons, doors, ice, switches, teleports."
+      - "In-house generator and solver instead of third-party level sets, so no licensing risk."
+  - title: Player experience
+    bullets:
+      - "Rendering with Skia and Reanimated; sound, haptics and local reminder notifications."
+      - "A hint costs one move and caps the level at two stars; undo and restart are never paywalled."
+      - "Daily challenge with no backend: a generated 180-day cycle bundled with the app."
+  - title: Business and platform
+    bullets:
+      - "No ads: free levels in every world, then one-off in-app purchases (RevenueCat), restorable, with Family Sharing."
+      - "Game Center and Google Play Games leaderboards through a local native module; Firebase Analytics and Crashlytics."
+      - "Offline-first saves with versioned schemas; releases through EAS and fastlane on release branches."
+  - title: Studio process
+    bullets:
+      - "248 numbered product decisions, each with its reason; milestones per world and release."
+      - "Every change reviewed by agents before the push, with a fast gate; parallel agents, one of them on a second machine."
+      - "Art and audio generated with AI tools, with their licences checked."
+
+outcomes:
+  - "Six weeks from first commit to version 1.0 with three complete worlds."
+  - "1,300+ commits and 1,000+ reviewed pull requests, with tests across the engine, every level and the UI."
+  - "A repeatable studio process, reused for my other products in this portfolio."
+
+stack: ["React Native", "Expo", "TypeScript", "Skia", "Reanimated", "Zustand", "RevenueCat", "Firebase", "EAS / fastlane"]
+
+links:
+  - label: cardboarddrama.com
+    url: https://cardboarddrama.com
